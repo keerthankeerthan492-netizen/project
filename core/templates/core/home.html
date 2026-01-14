@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - College Management System{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to College Management System</h1>
+    <p>Manage students, courses, enrollments, and announcements efficiently</p>
+    {% if not user.is_authenticated %}
+        <div style="margin-top: 2rem;">
+            <a href="{% url 'login' %}" class="btn btn-outline" style="margin-right: 1rem;">Login</a>
+            <a href="{% url 'register' %}" class="btn btn-outline">Register</a>
+        </div>
+    {% else %}
+        <a href="{% url 'dashboard' %}" class="btn btn-outline">Go to Dashboard</a>
+    {% endif %}
+</div>
+
+<div class="grid grid-2">
+    <div class="card">
+        <div class="card-header">📚 Manage Courses</div>
+        <div class="card-body">
+            <p>Add, edit, and manage all courses offered by the college.</p>
+        </div>
+        <div class="card-footer">
+            {% if user.is_staff %}
+                <a href="{% url 'courses' %}" class="btn btn-primary btn-sm">View Courses</a>
+            {% else %}
+                <p style="color: var(--text-secondary);">Admin access required</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">👥 Student Management</div>
+        <div class="card-body">
+            <p>Manage student records and track their academic progress.</p>
+        </div>
+        <div class="card-footer">
+            {% if user.is_staff %}
+                <a href="{% url 'students' %}" class="btn btn-primary btn-sm">View Students</a>
+            {% else %}
+                <p style="color: var(--text-secondary);">Admin access required</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">📋 Enrollments</div>
+        <div class="card-body">
+            <p>Track student enrollments in various courses and manage grades.</p>
+        </div>
+        <div class="card-footer">
+            {% if user.is_staff %}
+                <a href="{% url 'enrollments' %}" class="btn btn-primary btn-sm">View Enrollments</a>
+            {% else %}
+                <p style="color: var(--text-secondary);">Admin access required</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">📢 Announcements</div>
+        <div class="card-body">
+            <p>View latest announcements and important college updates.</p>
+        </div>
+        <div class="card-footer">
+            <a href="#announcements" class="btn btn-primary btn-sm">View All</a>
+        </div>
+    </div>
+</div>
+
+{% if announcements %}
+    <div id="announcements" style="margin-top: 3rem;">
+        <h2>Latest Announcements</h2>
+        <div class="grid grid-2" style="margin-top: 1rem;">
+            {% for announcement in announcements %}
+                <div class="card">
+                    <div class="card-header" style="font-size: 1.1rem;">{{ announcement.title }}</div>
+                    <div class="card-body">
+                        <p>{{ announcement.content|truncatewords:30 }}</p>
+                        <small style="color: var(--text-secondary);">
+                            Posted on {{ announcement.created_at|date:"M d, Y" }}
+                        </small>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

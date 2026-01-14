@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Enrollment - College Management System{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1>Enrollment Details</h1>
+    <p style="color: var(--text-secondary);">Update grade for enrollment</p>
+</div>
+
+<div style="max-width: 600px;">
+    <div class="card">
+        <div class="card-header">📋 Enrollment Information</div>
+        <div class="card-body">
+            <p><strong>Student:</strong> {{ enrollment.student.name }} ({{ enrollment.student.roll_number }})</p>
+            <p><strong>Course:</strong> {{ enrollment.course.code }} - {{ enrollment.course.name }}</p>
+            <p><strong>Enrollment Date:</strong> {{ enrollment.enrollment_date|date:"M d, Y" }}</p>
+            <p><strong>Current Grade:</strong> <span class="badge badge-primary">{{ enrollment.get_grade_display }}</span></p>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: 1rem;">
+        <div class="card-header">✏️ Update Grade</div>
+        <form method="POST" class="card-body">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="grade">Grade *</label>
+                <select id="grade" name="grade" class="form-select" required>
+                    {% for value, display in enrollment._meta.get_field.choices %}
+                        <option value="{{ value }}" {% if enrollment.grade == value %}selected{% endif %}>{{ display }}</option>
+                    {% endfor %}
+                    <option value="A" {% if enrollment.grade == 'A' %}selected{% endif %}>A (90-100)</option>
+                    <option value="B" {% if enrollment.grade == 'B' %}selected{% endif %}>B (80-89)</option>
+                    <option value="C" {% if enrollment.grade == 'C' %}selected{% endif %}>C (70-79)</option>
+                    <option value="D" {% if enrollment.grade == 'D' %}selected{% endif %}>D (60-69)</option>
+                    <option value="F" {% if enrollment.grade == 'F' %}selected{% endif %}>F (Below 60)</option>
+                    <option value="I" {% if enrollment.grade == 'I' %}selected{% endif %}>Incomplete</option>
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+                <button type="submit" class="btn btn-success">Update Grade</button>
+                <a href="{% url 'enrollments' %}" class="btn btn-secondary">Back</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

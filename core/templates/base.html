@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}College Management System{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                🎓 CMS
+            </div>
+            
+            <ul class="navbar-nav">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                    {% if user.is_staff %}
+                        <li><a href="{% url 'students' %}">Students</a></li>
+                        <li><a href="{% url 'courses' %}">Courses</a></li>
+                        <li><a href="{% url 'enrollments' %}">Enrollments</a></li>
+                        <li><a href="{% url 'announcements' %}">Announcements</a></li>
+                    {% endif %}
+                {% endif %}
+            </ul>
+            
+            <div class="navbar-user">
+                {% if user.is_authenticated %}
+                    <span class="user-welcome">Hi, {{ user.username }}</span>
+                    <a href="{% url 'logout' %}" class="btn btn-secondary btn-sm">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-primary btn-sm">Login</a>
+                    <a href="{% url 'register' %}" class="btn btn-secondary btn-sm">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    {% if messages %}
+        <div class="container mt-3">
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                        {{ message }}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 College Management System. All rights reserved.</p>
+        <p>Developed with ❤️ | Modern & Minimalist Design</p>
+    </footer>
+</body>
+</html>

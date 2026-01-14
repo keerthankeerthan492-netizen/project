@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Courses - College Management System{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <div>
+        <h1>Courses Management</h1>
+        <p style="color: var(--text-secondary);">Manage all courses offered</p>
+    </div>
+    <div class="actions">
+        <a href="{% url 'add_course' %}" class="btn btn-success">➕ Add New Course</a>
+    </div>
+</div>
+
+{% if courses %}
+    <div class="grid grid-3">
+        {% for course in courses %}
+            <div class="card">
+                <div class="card-header">{{ course.code }}</div>
+                <div class="card-body">
+                    <p><strong>{{ course.name }}</strong></p>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">{{ course.description|truncatewords:15 }}</p>
+                    <p><strong>Instructor:</strong> {{ course.instructor }}</p>
+                    <p><strong>Credits:</strong> <span class="badge badge-primary">{{ course.credits }}</span></p>
+                </div>
+                <div class="card-footer">
+                    <a href="{% url 'course_detail' course.pk %}" class="btn btn-primary btn-sm">View</a>
+                    <a href="{% url 'delete_course' course.pk %}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-primary">
+        <p>No courses found. <a href="{% url 'add_course' %}">Add the first course</a></p>
+    </div>
+{% endif %}
+{% endblock %}

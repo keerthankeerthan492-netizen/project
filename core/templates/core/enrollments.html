@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Enrollments - College Management System{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <div>
+        <h1>Enrollments Management</h1>
+        <p style="color: var(--text-secondary);">Manage student course enrollments</p>
+    </div>
+    <div class="actions">
+        <a href="{% url 'add_enrollment' %}" class="btn btn-success">➕ Add Enrollment</a>
+    </div>
+</div>
+
+{% if enrollments %}
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Course</th>
+                    <th>Grade</th>
+                    <th>Enrollment Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for enrollment in enrollments %}
+                    <tr>
+                        <td><strong>{{ enrollment.student.name }}</strong></td>
+                        <td>{{ enrollment.course.code }} - {{ enrollment.course.name }}</td>
+                        <td><span class="badge badge-primary">{{ enrollment.get_grade_display }}</span></td>
+                        <td>{{ enrollment.enrollment_date|date:"M d, Y" }}</td>
+                        <td>
+                            <a href="{% url 'enrollment_detail' enrollment.pk %}" class="btn btn-primary btn-sm">Edit</a>
+                            <a href="{% url 'delete_enrollment' enrollment.pk %}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-primary">
+        <p>No enrollments found. <a href="{% url 'add_enrollment' %}">Create the first enrollment</a></p>
+    </div>
+{% endif %}
+{% endblock %}

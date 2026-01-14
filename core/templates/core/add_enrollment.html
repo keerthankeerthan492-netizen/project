@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Enrollment - College Management System{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1>Add New Enrollment</h1>
+    <p style="color: var(--text-secondary);">Enroll a student in a course</p>
+</div>
+
+<div style="max-width: 600px;">
+    <div class="card">
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="student">Select Student *</label>
+                <select id="student" name="student" class="form-select" required>
+                    <option value="">Choose a student...</option>
+                    {% for student in students %}
+                        <option value="{{ student.pk }}">{{ student.name }} ({{ student.roll_number }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="course">Select Course *</label>
+                <select id="course" name="course" class="form-select" required>
+                    <option value="">Choose a course...</option>
+                    {% for course in courses %}
+                        <option value="{{ course.pk }}">{{ course.code }} - {{ course.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+                <button type="submit" class="btn btn-success">Add Enrollment</button>
+                <a href="{% url 'enrollments' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Announcement - College Management System{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1>Add New Announcement</h1>
+    <p style="color: var(--text-secondary);">Post a new college announcement</p>
+</div>
+
+<div style="max-width: 800px;">
+    <div class="card">
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="title">Announcement Title *</label>
+                <input type="text" id="title" name="title" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="content">Content *</label>
+                <textarea id="content" name="content" class="form-control" style="min-height: 200px;" required></textarea>
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+                <button type="submit" class="btn btn-success">Post Announcement</button>
+                <a href="{% url 'announcements' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

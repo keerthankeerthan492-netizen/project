@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.name }} - College Management System{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1>{{ course.name }}</h1>
+    <p style="color: var(--text-secondary);">Course Details</p>
+</div>
+
+<div class="grid grid-2">
+    <div class="card">
+        <div class="card-header">📚 Course Information</div>
+        <div class="card-body">
+            <p><strong>Course Code:</strong> {{ course.code }}</p>
+            <p><strong>Name:</strong> {{ course.name }}</p>
+            <p><strong>Description:</strong> {{ course.description }}</p>
+            <p><strong>Credits:</strong> <span class="badge badge-primary">{{ course.credits }}</span></p>
+            <p><strong>Instructor:</strong> {{ course.instructor }}</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">✏️ Edit Course</div>
+        <form method="POST" class="card-body">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="name">Course Name</label>
+                <input type="text" id="name" name="name" class="form-control" value="{{ course.name }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" class="form-control" required>{{ course.description }}</textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="credits">Credits</label>
+                    <input type="number" id="credits" name="credits" class="form-control" value="{{ course.credits }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="instructor">Instructor</label>
+                    <input type="text" id="instructor" name="instructor" class="form-control" value="{{ course.instructor }}" required>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+                <button type="submit" class="btn btn-success">Update</button>
+                <a href="{% url 'courses' %}" class="btn btn-secondary">Back</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if enrollments %}
+    <div style="margin-top: 2rem;">
+        <h2>Enrolled Students</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll Number</th>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>Grade</th>
+                        <th>Enrollment Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for enrollment in enrollments %}
+                        <tr>
+                            <td><strong>{{ enrollment.student.roll_number }}</strong></td>
+                            <td>{{ enrollment.student.name }}</td>
+                            <td>{{ enrollment.student.email }}</td>
+                            <td><span class="badge badge-primary">{{ enrollment.get_grade_display }}</span></td>
+                            <td>{{ enrollment.enrollment_date|date:"M d, Y" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

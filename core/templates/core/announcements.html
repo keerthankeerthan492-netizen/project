@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Announcements - College Management System{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <div>
+        <h1>Announcements</h1>
+        <p style="color: var(--text-secondary);">Manage college announcements</p>
+    </div>
+    <div class="actions">
+        <a href="{% url 'add_announcement' %}" class="btn btn-success">➕ New Announcement</a>
+    </div>
+</div>
+
+{% if announcements %}
+    <div class="grid grid-2">
+        {% for announcement in announcements %}
+            <div class="card">
+                <div class="card-header">{{ announcement.title }}</div>
+                <div class="card-body">
+                    <p>{{ announcement.content|truncatewords:20 }}</p>
+                    <small style="color: var(--text-secondary);">
+                        Created: {{ announcement.created_at|date:"M d, Y H:i" }}
+                    </small>
+                </div>
+                <div class="card-footer">
+                    <a href="{% url 'announcement_detail' announcement.pk %}" class="btn btn-primary btn-sm">Edit</a>
+                    <a href="{% url 'delete_announcement' announcement.pk %}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-primary">
+        <p>No announcements found. <a href="{% url 'add_announcement' %}">Post the first announcement</a></p>
+    </div>
+{% endif %}
+{% endblock %}
